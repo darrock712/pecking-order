@@ -88,20 +88,22 @@ export default function App() {
   }
 
   // Midnight rollover: if the player was on yesterday's live puzzle, move them to today's.
-  useEffect(() => {
+  // State is adjusted during render when the value changes (React's pattern for this, no effect).
+  const [seenToday, setSeenToday] = useState(today)
+  if (seenToday !== today) {
+    setSeenToday(today)
     if (view.kind === 'day' && view.day === today - 1) openDay(today)
-    // Only the date changing should trigger this.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [today])
+  }
 
   // After a save from another tab, jump the viewed day to wherever that tab got to.
-  useEffect(() => {
-    if (sync === 0 || view.kind !== 'day') return
-    setRoundIndex(save.days[view.day]?.rounds.length ?? 0)
-    setJustFinished(false)
-    // Only a new sync should trigger this.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sync])
+  const [seenSync, setSeenSync] = useState(sync)
+  if (seenSync !== sync) {
+    setSeenSync(sync)
+    if (view.kind === 'day') {
+      setRoundIndex(save.days[view.day]?.rounds.length ?? 0)
+      setJustFinished(false)
+    }
+  }
 
   const stats = useMemo(() => computeStats(save.days, today), [save.days, today])
   const isNewPlayer = Object.keys(save.days).length === 0
