@@ -361,7 +361,7 @@ export function Round({ set, example, hard, seed, label, showHint, muted, nextLa
                       ? picking
                         ? `Check ${item[0]} in slot ${position + 1}`
                         : `${item[0]}${mixed ? ` (${unit})` : ''}, position ${position + 1} of ${count}.${check ? ` Checked: ${checkedRight ? 'right' : 'wrong'} in slot ${check.slot + 1}.` : ''} Arrow keys move it.`
-                      : `${item[0]}, ${formatValue(item, unit)}`
+                      : undefined // the tile's own text says it all: name, value and where it belongs
                   }
                   aria-pressed={phase === 'arrange' ? selected === id : undefined}
                   onPointerDown={(e) => onPointerDown(e, id)}
