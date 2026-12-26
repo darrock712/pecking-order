@@ -73,6 +73,7 @@ Needs Node 22+.
 npm install
 npm run dev      # dev server (add ?day=N to jump to a puzzle)
 npm test         # unit tests + content checks
+npm run e2e      # browser tests, after npm run build (first time: npx playwright install chromium)
 npm run lint
 npm run build    # production build in dist/
 npm run og       # rebuild public/og.png from public/og.svg (needs local Chrome or Edge)
