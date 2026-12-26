@@ -10,7 +10,7 @@ I made this to have a small finished thing I could actually show people, not ano
 
 ## Stack
 
-React 19 and TypeScript (strict), built with Vite and plain CSS. Tests are Vitest (228 of them, mostly game rules, date math, save loading and the puzzle data). Linting is oxlint. GitHub Actions runs lint, tests and build on every push and deploys to GitHub Pages.
+React 19 and TypeScript (strict), built with Vite and plain CSS. Tests are Vitest (228 of them, mostly game rules, date math, save loading and the puzzle data). Playwright then plays the real build in a browser, at phone and desktop size: a whole day, keyboard only, a reload mid-round, offline, and an axe accessibility scan of every screen in light and dark. Linting is oxlint. GitHub Actions runs lint, unit tests, build and browser tests on every push and deploys to GitHub Pages.
 
 It's also a PWA, so you can add it to your home screen and it works offline. The share card is drawn on a canvas and sent through the Web Share API, sounds are made with Web Audio, and phones get a little vibration. There's no backend. Progress is saved in `localStorage`.
 
@@ -25,6 +25,8 @@ The puzzle number comes from your local date, converted to UTC midnight before d
 The puzzle data gets tested too. Every set needs five different items in rising order, gaps big enough to be fair, a teaser line, and a partner set for hard mode. If someone adds a bad set, the build fails.
 
 I don't trust anything read back from storage. Old saves, half-written saves and hand-edited ones get rebuilt field by field, so they can't crash the game or fake a score. Your first try and used checks are saved right away, so reloading doesn't give you a fresh attempt.
+
+The browser tests earned their place right away: they caught hint text just under the WCAG AA contrast limit, and tiles that hid where they belonged from screen readers after the reveal.
 
 For accessibility, tiles keep the same DOM order and move with CSS, so keyboard focus doesn't jump around while you reorder. Drag, tap-to-swap and arrow keys all work, screen readers get labels and announcements, and reduced motion is respected.
 
